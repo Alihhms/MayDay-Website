@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MayDay · Quand ta vie déborde, il reprend le contrôle</title>
 <meta name="description" content="MayDay relie ton emploi du temps, tes trajets, tes dépenses et tes courses, et apprend de toi. Projet de fin d'études · Epitech Strasbourg. On recrute !">
-<meta name="theme-color" content="#6C5CE7">
-<link rel="icon" type="image/png" href="assets/branding/favicon.png">
+<meta name="theme-color" content="#FBF6EE">
+<link rel="icon" type="image/svg+xml" href="assets/branding/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/branding/favicon.png">
+<link rel="apple-touch-icon" href="assets/branding/apple-touch-icon.png">
 <!-- Partage LinkedIn : remplace par l'URL complète, ex. https://ton-pseudo.github.io/mayday/assets/branding/banner.png -->
 <meta property="og:title" content="MayDay · Quand ta vie déborde, il reprend le contrôle">
 <meta property="og:description" content="L'assistant qui te connaît, pas juste tes tâches. Projet de fin d'études Epitech Strasbourg. Rejoins l'équipe !">
 <meta property="og:image" content="assets/branding/banner.png">
 <meta property="og:type" content="website">
-<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 </head>
@@ -20,19 +22,18 @@
 
 <!-- ============ INTRO ============ -->
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="intro__signal">
-    <span class="intro__ring"></span><span class="intro__ring"></span><span class="intro__ring"></span>
-    <span class="intro__dot"></span>
+  <div class="intro__mark">
+    <svg class="intro__sym" viewBox="-90 -90 1260 1280" aria-hidden="true"><circle class="beacon" cx="539.5" cy="88" r="78.5"/><circle class="beacon" cx="539.5" cy="88" r="78.5"/><path class="sym__m" id="introM" pathLength="1" d="M85 1020 V450 C85 240 150 126 265 126 C398 126 452 320 482 490 C502 595 522 694 539.5 702 C557 694 577 595 597 490 C627 320 681 126 814 126 C929 126 994 240 994 450 V1020"/><circle class="pt pt--agenda" id="introAgenda" cx="85" cy="1020" r="44"/><circle class="pt pt--transport" id="introTransport" cx="168" cy="168" r="44"/><circle class="pt pt--budget" id="introBudget" cx="911" cy="168" r="44"/><circle class="pt pt--courses" id="introCourses" cx="994" cy="1020" r="44"/><circle class="sym__dot" id="introToi" cx="539.5" cy="88" r="78.5"/></svg>
+    <p class="intro__word" id="introWord">MayDay</p>
   </div>
-  <p class="intro__call" id="introCall">MAYDAY, MAYDAY…</p>
-  <p class="intro__sub">Signal reçu</p>
+  <p class="intro__sub" id="introSub">Quand ta vie déborde, il reprend le contrôle.</p>
 </div>
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <div class="nav__inner">
     <a class="nav__brand" href="#top" aria-label="MayDay, retour en haut">
-      <img src="assets/branding/logo.png" alt="" width="38" height="38">
+      <svg class="sym nav__sym" viewBox="0 0 1080 1100" aria-hidden="true"><path class="sym__m" d="M85 1020 V450 C85 240 150 126 265 126 C398 126 452 320 482 490 C502 595 522 694 539.5 702 C557 694 577 595 597 490 C627 320 681 126 814 126 C929 126 994 240 994 450 V1020"/><circle class="sym__dot" cx="539.5" cy="88" r="78.5"/></svg>
       <span>MayDay</span>
     </a>
     <nav class="seg" aria-label="Sections">
@@ -43,7 +44,7 @@
       <a href="#roadmap" data-spy="roadmap">Feuille de route</a>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--outline" href="#teaser">Le teaser</a>
+      <a class="btn btn--outline" href="#teaser">La vidéo</a>
       <a class="btn btn--primary magnetic" href="#rejoindre">Rejoins-nous</a>
       <button class="nav__burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
     </div>
@@ -72,7 +73,7 @@
     <p class="hero__lead">MayDay relie ton emploi du temps, tes trajets, tes dépenses et tes courses. Plus tu l'utilises, plus il apprend de toi.</p>
     <div class="hero__ctas">
       <a class="btn btn--primary btn--lg magnetic" href="#rejoindre">Rejoins l'équipe <span class="btn__arrow">→</span></a>
-      <a class="link" href="#teaser">Voir le teaser</a>
+      <a class="link" href="#teaser">Voir la vidéo</a>
     </div>
   </div>
 
@@ -82,19 +83,19 @@
       <div class="phone__screen">
         <p class="phone__status">Lundi · 07:00</p>
         <p class="phone__title">Aujourd'hui</p>
-        <div class="ui ui--ciel"><b>Trajet</b>Ton tram passe à 07:42. Pars dans 20 min.</div>
-        <div class="ui ui--violet"><b>Agenda</b>Réunion d'équipe · 09:00</div>
-        <div class="ui ui--jaune"><b>Tâches</b>Envoyer le rapport avant 17:00</div>
-        <div class="ui ui--vert"><b>Courses</b>3 produits manquants</div>
+        <div class="ui ui--transport"><b>Trajet</b>Ton tram passe à 07:42. Pars dans 20 min.</div>
+        <div class="ui ui--agenda"><b>Agenda</b>Réunion d'équipe · 09:00</div>
+        <div class="ui ui--agenda-soft"><b>Tâches</b>Envoyer le rapport avant 17:00</div>
+        <div class="ui ui--courses"><b>Courses</b>3 produits manquants</div>
         <div class="phone__voice"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span>« J'ai dépensé 12 € au Lidl »</div>
       </div>
     </div>
-    <div class="float float--1" data-depth="0.9"><span class="float__dot" style="background:var(--ciel)"></span>Pars dans 20 min</div>
-    <div class="float float--2" data-depth="0.5"><span class="float__dot" style="background:var(--vert)"></span>58 % du budget</div>
-    <div class="float float--3" data-depth="1.2"><span class="float__dot" style="background:var(--jaune)"></span>3 produits manquants</div>
-    <div class="float float--4" data-depth="0.7"><span class="float__dot" style="background:var(--violet)"></span>Réunion · 09:00</div>
+    <div class="float float--1" data-depth="0.9"><span class="float__dot" style="background:var(--transport)"></span>Pars dans 20 min</div>
+    <div class="float float--2" data-depth="0.5"><span class="float__dot" style="background:var(--budget)"></span>58 % du budget</div>
+    <div class="float float--3" data-depth="1.2"><span class="float__dot" style="background:var(--courses)"></span>3 produits manquants</div>
+    <div class="float float--4" data-depth="0.7"><span class="float__dot" style="background:var(--agenda)"></span>Réunion · 09:00</div>
     <div class="float float--5" data-depth="1">
-      <span class="float__dot" style="background:var(--corail)"></span>7 h de sommeil</div>
+      <span class="float__dot" style="background:var(--orange)"></span>7 h de sommeil</div>
   </div>
 
   <div class="hero__scroll" aria-hidden="true"><span></span>Défile</div>
@@ -103,13 +104,13 @@
 <!-- ============ TEASER ============ -->
 <section class="teaser" id="teaser">
   <div class="teaser__frame" id="teaserFrame">
-    <video id="teaserVideo" controls preload="metadata" playsinline>
-      <source src="assets/teaser.mp4" type="video/mp4">
+    <video id="teaserVideo" controls preload="metadata" playsinline poster="assets/video/poster.jpg">
+      <source src="assets/video/MayDay-video-presentation.mp4" type="video/mp4">
     </video>
     <div class="teaser__fallback" id="videoFallback" hidden>
       <div class="teaser__signal"><span></span><span></span><span></span><i></i></div>
       <p class="display">« Mayday, mayday… »</p>
-      <small>Le teaser (2 min) arrive très bientôt.</small>
+      <small>La vidéo n'a pas pu se charger. Réessaie dans un instant.</small>
     </div>
   </div>
 </section>
@@ -272,7 +273,7 @@
     <div class="switch__inner">
       <p class="display switch__title" id="switchTitle">Et si quelqu'un répondait à l'appel&nbsp;?</p>
       <div class="switch__brand" id="switchBrand">
-        <span class="switch__logo"><img src="assets/branding/logo.png" alt="" width="96" height="96"></span>
+        <span class="switch__logo"><svg class="sym sym--sur-orange" viewBox="0 0 1080 1100" aria-hidden="true"><path class="sym__m" d="M85 1020 V450 C85 240 150 126 265 126 C398 126 452 320 482 490 C502 595 522 694 539.5 702 C557 694 577 595 597 490 C627 320 681 126 814 126 C929 126 994 240 994 450 V1020"/><circle class="sym__dot" cx="539.5" cy="88" r="78.5"/></svg></span>
         <p>« Mayday », c'est l'appel de détresse en aviation.<br><strong>MayDay, c'est l'app qui répond quand ton quotidien déborde.</strong></p>
       </div>
     </div>
@@ -289,35 +290,14 @@
     </div>
 
     <div class="hub" id="hub">
-      <svg class="hub__lines" id="hubLines" aria-hidden="true"></svg>
-      <div class="hub__core" id="hubCore">
-        <span class="hub__pulse"></span>
-        <img src="assets/branding/logo.png" alt="" width="96" height="96">
+      <article class="block block--transport" data-block style="--c:var(--transport)"><span class="block__ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></span><h3 class="h-sm">Transport</h3><p>Trajets, horaires, temps de trajet.</p><div class="block__quote">« Ton tram passe à 7 h 42, pars dans 20 min pour ta réunion de 9 h. »</div></article>
+      <div class="hub__mark">
+        <svg class="hub__sym" viewBox="-90 -90 1260 1280" aria-hidden="true"><circle class="beacon" cx="539.5" cy="88" r="78.5"/><circle class="beacon" cx="539.5" cy="88" r="78.5"/><path class="sym__m" id="hubM" pathLength="1" d="M85 1020 V450 C85 240 150 126 265 126 C398 126 452 320 482 490 C502 595 522 694 539.5 702 C557 694 577 595 597 490 C627 320 681 126 814 126 C929 126 994 240 994 450 V1020"/><circle class="pt pt--agenda" id="hubAgenda" cx="85" cy="1020" r="44"/><circle class="pt pt--transport" id="hubTransport" cx="168" cy="168" r="44"/><circle class="pt pt--budget" id="hubBudget" cx="911" cy="168" r="44"/><circle class="pt pt--courses" id="hubCourses" cx="994" cy="1020" r="44"/><circle class="sym__dot" id="hubToi" cx="539.5" cy="88" r="78.5"/></svg>
+        <p class="hub__caption">Un seul trait relie les quatre blocs.<br><strong>Le point orange, c'est toi.</strong></p>
       </div>
-      <article class="block" data-block>
-        <span class="block__ico" style="--c:var(--violet);--ic:#fff"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>
-        <h3 class="h-sm">Emploi du temps & tâches</h3>
-        <p>Cours, travail, réunions, choses à faire.</p>
-        <div class="block__quote">« Tu as cours jusqu'à 19 h, tes courses passent à demain. »</div>
-      </article>
-      <article class="block" data-block>
-        <span class="block__ico" style="--c:var(--ciel);--ic:var(--encre)"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></span>
-        <h3 class="h-sm">Transport</h3>
-        <p>Trajets, horaires, temps de trajet.</p>
-        <div class="block__quote">« Ton tram passe à 7 h 42, pars dans 20 min pour ta réunion de 9 h. »</div>
-      </article>
-      <article class="block" data-block>
-        <span class="block__ico" style="--c:var(--vert);--ic:var(--encre)"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span>
-        <h3 class="h-sm">Dépenses & revenus</h3>
-        <p>Budget du mois, dépenses, revenus.</p>
-        <div class="block__quote">« Tu as déjà utilisé 80 % du budget courses. »</div>
-      </article>
-      <article class="block" data-block>
-        <span class="block__ico" style="--c:var(--jaune);--ic:var(--encre)"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1"/><circle cx="17" cy="20.5" r="1"/></svg></span>
-        <h3 class="h-sm">Courses & frigo</h3>
-        <p>Ce qu'il reste chez toi, ta liste de courses.</p>
-        <div class="block__quote">« Il te reste des œufs et des pâtes, voilà une recette. »</div>
-      </article>
+      <article class="block block--budget" data-block style="--c:var(--budget)"><span class="block__ico"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span><h3 class="h-sm">Budget</h3><p>Dépenses, revenus, budget du mois.</p><div class="block__quote">« Tu as déjà utilisé 80 % du budget courses. »</div></article>
+      <article class="block block--agenda" data-block style="--c:var(--agenda)"><span class="block__ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><h3 class="h-sm">Agenda & tâches</h3><p>Cours, travail, réunions, choses à faire.</p><div class="block__quote">« Tu as cours jusqu'à 19 h, tes courses passent à demain. »</div></article>
+      <article class="block block--courses" data-block style="--c:var(--courses)"><span class="block__ico"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1"/><circle cx="17" cy="20.5" r="1"/></svg></span><h3 class="h-sm">Courses & frigo</h3><p>Ce qu'il reste chez toi, ta liste de courses.</p><div class="block__quote">« Il te reste des œufs et des pâtes, voilà une recette. »</div></article>
     </div>
 
     <div class="features" data-stagger>
@@ -339,7 +319,7 @@
     </div>
 
     <div class="rule" data-reveal>
-      <span class="tag tag--violet">Notre règle</span>
+      <span class="tag tag--encre">Notre règle</span>
       <p>MayDay doit être <strong>utile dès le premier jour</strong>, sans attendre que l'IA ait appris. La vue du jour, les rappels et la voix apportent de la valeur tout de suite ; l'IA s'améliore ensuite.</p>
     </div>
   </div>
@@ -390,36 +370,36 @@
             <div class="screen is-on" data-screen="0">
               <p class="phone__status">Lundi · 07:00</p>
               <p class="phone__title">Aujourd'hui</p>
-              <div class="ui ui--ciel"><b>Trajet</b>Ton tram passe à 07:42. Pars dans 20 min.</div>
-              <div class="ui ui--violet"><b>Agenda</b>Réunion d'équipe · 09:00</div>
-              <div class="ui ui--jaune"><b>Tâches</b>Envoyer le rapport avant 17:00</div>
-              <div class="ui ui--vert"><b>Courses</b>3 produits manquants</div>
+              <div class="ui ui--transport"><b>Trajet</b>Ton tram passe à 07:42. Pars dans 20 min.</div>
+              <div class="ui ui--agenda"><b>Agenda</b>Réunion d'équipe · 09:00</div>
+              <div class="ui ui--agenda-soft"><b>Tâches</b>Envoyer le rapport avant 17:00</div>
+              <div class="ui ui--courses"><b>Courses</b>3 produits manquants</div>
             </div>
             <div class="screen" data-screen="1">
               <p class="phone__status">Lundi · 12:30</p>
               <div class="phone__voice"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span>« J'ai dépensé 12 € au Lidl »</div>
-              <span class="saved">✓ Rangé dans Finances et Courses</span>
+              <span class="saved">✓ Rangé dans Budget et Courses</span>
               <div class="bubbles">
-                <span style="--s:96px;--x:4%;--y:0;background:var(--vert)">Finances<small>58 % du budget</small></span>
-                <span style="--s:86px;--x:56%;--y:14px;background:var(--jaune)">Courses<small>Liste à jour</small></span>
-                <span style="--s:80px;--x:30%;--y:96px;background:var(--violet);color:#fff">Tâches<small>2 sur 3 faites</small></span>
-                <span style="--s:76px;--x:62%;--y:118px;background:var(--corail)">Santé<small>7 h de sommeil</small></span>
-                <span style="--s:80px;--x:2%;--y:170px;background:var(--ciel)">Travail<small>Rapport à 17:00</small></span>
+                <span style="--s:96px;--x:4%;--y:0;background:var(--budget);color:#fff">Budget<small>58 % utilisé</small></span>
+                <span style="--s:86px;--x:56%;--y:14px;background:var(--courses);color:#fff">Courses<small>Liste à jour</small></span>
+                <span style="--s:80px;--x:30%;--y:96px;background:var(--agenda);color:#fff">Agenda<small>Rapport à 17:00</small></span>
+                <span style="--s:76px;--x:62%;--y:118px;background:var(--orange)">Toi<small>7 h de sommeil</small></span>
+                <span style="--s:80px;--x:2%;--y:170px;background:var(--transport);color:#fff">Transport<small>Tram 07:42</small></span>
               </div>
             </div>
             <div class="screen" data-screen="2">
               <p class="phone__status">Lundi · 19:45</p>
               <p class="phone__title">Ce soir</p>
-              <div class="ui ui--vert"><b>Dans ton frigo</b>Œufs, pâtes, tomates, fromage</div>
-              <div class="ui ui--corail"><b>Idée de recette</b>Pâtes à la tomate et œuf, prêtes en 15 min</div>
-              <div class="ui ui--jaune"><b>Finances</b>Pas besoin de commander ce soir</div>
+              <div class="ui ui--courses"><b>Dans ton frigo</b>Œufs, pâtes, tomates, fromage</div>
+              <div class="ui ui--toi"><b>Idée de recette</b>Pâtes à la tomate et œuf, prêtes en 15 min</div>
+              <div class="ui ui--budget"><b>Budget</b>Pas besoin de commander ce soir</div>
             </div>
             <div class="screen" data-screen="3">
               <p class="phone__status">Dimanche · 20:00</p>
               <p class="phone__title">Ta semaine</p>
-              <div class="ui ui--violet"><b>Tâches</b>12 faites sur 14</div>
-              <div class="ui ui--vert"><b>Budget</b>Respecté cette semaine</div>
-              <div class="ui ui--jaune"><b>Conseil de MayDay</b>Tu repousses souvent tes tâches le lundi matin. On bloque 30 min à 09:00 ?</div>
+              <div class="ui ui--agenda"><b>Tâches</b>12 faites sur 14</div>
+              <div class="ui ui--budget"><b>Budget</b>Respecté cette semaine</div>
+              <div class="ui ui--toi"><b>Conseil de MayDay</b>Tu repousses souvent tes tâches le lundi matin. On bloque 30 min à 09:00 ?</div>
             </div>
           </div>
         </div>
@@ -498,7 +478,7 @@
       <div class="phase is-now">
         <span class="phase__dot"></span>
         <span class="phase__when">Semestre 1 · T7</span>
-        <h3 class="h-md">Idéation <span class="tag tag--jaune">On est ici</span></h3>
+        <h3 class="h-md">Idéation <span class="tag tag--orange">On est ici</span></h3>
         <p>Problème validé sur le terrain, concept, identité, et constitution de l'équipe.</p>
       </div>
       <div class="phase">
@@ -533,10 +513,10 @@
     </div>
 
     <div class="roles" data-stagger>
-      <article class="role tilt" style="--c:var(--violet)"><div class="role__seats"><i></i><i></i></div><h3 class="h-sm">Emploi du temps & tâches</h3><p>Le cœur de l'app : les vues jour, semaine et mois.</p><span class="role__n">2 personnes</span></article>
-      <article class="role tilt" style="--c:var(--vert)"><div class="role__seats"><i></i><i></i></div><h3 class="h-sm">Dépenses & revenus</h3><p>Budget, catégories, import bancaire.</p><span class="role__n">2 personnes</span></article>
-      <article class="role tilt" style="--c:var(--jaune)"><div class="role__seats"><i></i><i></i></div><h3 class="h-sm">Courses & frigo</h3><p>Stock, liste de courses, idées de recettes.</p><span class="role__n">2 personnes</span></article>
-      <article class="role tilt" style="--c:var(--ciel)"><div class="role__seats"><i></i></div><h3 class="h-sm">Transport</h3><p>Intégration des données de transport en commun.</p><span class="role__n">1 personne</span></article>
+      <article class="role tilt" style="--c:var(--agenda)"><div class="role__seats"><i></i><i></i></div><h3 class="h-sm">Agenda & tâches</h3><p>Le cœur de l'app : les vues jour, semaine et mois.</p><span class="role__n">2 personnes</span></article>
+      <article class="role tilt" style="--c:var(--budget)"><div class="role__seats"><i></i><i></i></div><h3 class="h-sm">Budget</h3><p>Budget, catégories, import bancaire.</p><span class="role__n">2 personnes</span></article>
+      <article class="role tilt" style="--c:var(--courses)"><div class="role__seats"><i></i><i></i></div><h3 class="h-sm">Courses & frigo</h3><p>Stock, liste de courses, idées de recettes.</p><span class="role__n">2 personnes</span></article>
+      <article class="role tilt" style="--c:var(--transport)"><div class="role__seats"><i></i></div><h3 class="h-sm">Transport</h3><p>Intégration des données de transport en commun.</p><span class="role__n">1 personne</span></article>
       <article class="role role--star tilt"><div class="role__seats"><i></i></div><h3 class="h-sm">Le moteur qui relie tout</h3><p>Liens entre blocs, notifications, puis l'IA. C'est lui qui fait de MayDay plus qu'une collection d'apps.</p><span class="role__n">1 personne · le plus différenciant</span></article>
     </div>
 
@@ -556,8 +536,8 @@
           <span class="contact__txt"><b>L'équipe MayDay</b><small id="contactLabel">Écris-nous pour rejoindre le projet</small></span>
           <a class="btn btn--outline btn--sm" id="ctaContact" href="#equipe">Écrire</a>
         </div>
-        <a class="btn btn--white btn--lg magnetic" id="ctaJobs" href="#" hidden>Voir les fiches de poste <span class="btn__arrow">→</span></a>
-        <a class="link link--light" id="ctaInnovation" href="#" target="_blank" rel="noopener" hidden>Notre page Epitech Innovation</a>
+        <a class="btn btn--ink btn--lg magnetic" id="ctaJobs" href="#" hidden>Voir les fiches de poste <span class="btn__arrow">→</span></a>
+        <a class="link" id="ctaInnovation" href="#" target="_blank" rel="noopener" hidden>Notre page Epitech Innovation</a>
       </div>
     </div>
 
@@ -565,9 +545,9 @@
       <span class="eyebrow">L'équipe fondatrice</span>
       <h2 class="h-lg" data-split>Ceux qui ont lancé l'appel.</h2>
       <div class="team__list" data-stagger>
-        <div class="member"><span class="member__av" style="--c:var(--violet);--t:#fff">MF</span><span><b>Med Fares Besbes</b><small>Fondateur</small></span></div>
-        <div class="member"><span class="member__av" style="--c:var(--ciel);--t:#fff">AM</span><span><b>Ali Mhaidir</b><small>Fondateur</small></span></div>
-        <div class="member"><span class="member__av" style="--c:var(--corail);--t:#fff">MM</span><span><b>Michèle Christine Mbeutoum Nya</b><small>Fondatrice</small></span></div>
+        <div class="member"><span class="member__av" style="--c:var(--encre);--t:var(--creme)">MF</span><span><b>Med Fares Besbes</b><small>Fondateur</small></span></div>
+        <div class="member"><span class="member__av" style="--c:var(--orange);--t:var(--encre)">AM</span><span><b>Ali Mhaidir</b><small>Fondateur</small></span></div>
+        <div class="member"><span class="member__av" style="--c:var(--sable);--t:var(--encre)">MM</span><span><b>Michèle Christine Mbeutoum Nya</b><small>Fondatrice</small></span></div>
       </div>
     </div>
   </div>
@@ -582,7 +562,7 @@
       <p class="footer__tl">Quand ta vie déborde,<br>il reprend le contrôle.</p>
       <a class="btn btn--primary btn--lg magnetic" href="#rejoindre">Rejoins l'équipe <span class="btn__arrow">→</span></a>
     </div>
-    <p class="footer__word" id="footerWord" aria-label="MayDay">MAYDAY</p>
+    <div class="footer__logo" id="footerLogo" role="img" aria-label="MayDay"><svg class="sym sym--creme footer__sym" viewBox="0 0 1080 1100" aria-hidden="true"><path class="sym__m" d="M85 1020 V450 C85 240 150 126 265 126 C398 126 452 320 482 490 C502 595 522 694 539.5 702 C557 694 577 595 597 490 C627 320 681 126 814 126 C929 126 994 240 994 450 V1020"/><circle class="sym__dot" cx="539.5" cy="88" r="78.5"/></svg><span class="footer__word" id="footerWord" aria-hidden="true">MayDay</span></div>
     <div class="footer__bottom">
       <span>Projet de fin d'études · Epitech Strasbourg · 2026</span>
       <span>Enquête anonyme : aucune donnée permettant d'identifier les répondants n'est publiée.</span>

@@ -216,6 +216,23 @@ const CONFIG = {
   }
 
   /* =========================================================
+     Le symbole M de la charte : le trait se dessine, les quatre blocs
+     s'allument un par un en suivant le trait, puis le point « Toi » apparaît.
+     ========================================================= */
+  function markTimeline(prefix) {
+    const m = `#${prefix}M`, pts = ["Agenda", "Transport", "Budget", "Courses"].map(n => `#${prefix}${n}`);
+    const toi = `#${prefix}Toi`, svg = $(m).ownerSVGElement, beacons = $$(".beacon", svg);
+    gsap.set(m, { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.set([...pts, toi], { scale: 0, transformOrigin: "50% 50%" });
+    const tl = gsap.timeline();
+    tl.to(m, { strokeDashoffset: 0, duration: 1.05, ease: "power1.inOut" }, 0);
+    [0, .3, .72, 1.0].forEach((t, i) => tl.to(pts[i], { scale: 1, duration: .45, ease: "back.out(3)" }, t));
+    tl.to(toi, { scale: 1, duration: .6, ease: "back.out(3.2)" }, 1.12);
+    tl.fromTo(beacons, { attr: { r: 78.5 }, opacity: .9 }, { attr: { r: 300 }, opacity: 0, duration: 1.4, stagger: .35, ease: "power2.out" }, 1.25);
+    return { tl, pts, toi, beacons };
+  }
+
+  /* =========================================================
      INTRO + ENTRÉE DE LA HERO
      ========================================================= */
   const intro = $("#intro");
@@ -239,8 +256,14 @@ const CONFIG = {
   const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]);
 
   fontsReady.then(() => {
-    const call = SplitText.create("#introCall", { type: "chars", charsClass: "ic", mask: "chars" });
-    const rings = $$(".intro__ring", intro);
+    const word = SplitText.create("#introWord", { type: "chars", charsClass: "ic", mask: "chars" });
+    gsap.set(word.chars, { yPercent: 135 });
+    // le symbole se dessine seul, centré, puis glisse pour laisser la place au nom
+    const markBox = $(".intro__mark"), symEl = $(".intro__sym");
+    const shift = ($("#introWord").offsetWidth + parseFloat(getComputedStyle(markBox).columnGap || 0)) / 2;
+    gsap.set(symEl, { x: shift });
+    gsap.set("#introSub", { opacity: 0, y: 12 });
+    const mark = markTimeline("intro");
     const seen = sessionStorage.getItem("mayday-intro");
 
     const tl = gsap.timeline({
@@ -254,24 +277,23 @@ const CONFIG = {
       }
     });
 
-    tl.fromTo(rings, { width: 16, height: 16, opacity: .9 },
-        { width: 320, height: 320, opacity: 0, duration: 1.6, stagger: .3, ease: "power2.out" }, 0)
-      .from(".intro__dot", { scale: 0, duration: .6, ease: "back.out(3)" }, 0)
-      .from(call.chars, { yPercent: 110, duration: .9, stagger: .035 }, .15)
-      .from(".intro__sub", { opacity: 0, y: 10, duration: .6 }, .6)
-      .to(call.chars, { yPercent: -110, duration: .6, stagger: .015, ease: "expo.in" }, 1.55)
-      .to([".intro__sub", ".intro__signal"], { opacity: 0, duration: .4, ease: "power2.in" }, 1.6)
-      .to(intro, { yPercent: -100, duration: 1.15, ease: "expo.inOut" }, 1.9)
+    tl.add(mark.tl, .1)
+      // les points des blocs se fondent : il reste le logo officiel, bicolore
+      .to(mark.pts, { scale: 0, duration: .45, ease: "power2.in", stagger: .04 }, 1.75)
+      .to(symEl, { x: 0, duration: 1.0, ease: "expo.inOut" }, 1.5)
+      .to(word.chars, { yPercent: 0, duration: .9, stagger: .035 }, 1.75)
+      .to("#introSub", { opacity: 1, y: 0, duration: .7 }, 1.95)
+      .to(intro, { yPercent: -100, duration: 1.15, ease: "expo.inOut" }, 2.95)
       // Entrée de la hero
-      .to(".nav", { yPercent: 0, duration: 1 }, 2.5)
-      .to(".hero__tag", { y: 0, opacity: 1, duration: 1 }, 2.35)
-      .to(heroIn, { yPercent: 0, duration: 1.3, stagger: .09 }, 2.4)
-      .to(".hl__bg", { scaleX: 1, duration: 1, ease: "expo.inOut" }, 2.85)
-      .to(".hero__lead", { y: 0, opacity: 1, duration: 1 }, 2.9)
-      .to(".hero__ctas", { y: 0, opacity: 1, duration: 1 }, 3.0)
-      .to("#heroPhone", { y: 0, rotationX: 0, opacity: 1, duration: 1.6, ease: "expo.out" }, 2.7)
-      .to(floats, { scale: 1, opacity: 1, duration: 1, stagger: .08, ease: "back.out(1.6)" }, 3.2)
-      .to(".hero__scroll", { y: 0, opacity: 1, duration: .8 }, 3.5);
+      .to(".nav", { yPercent: 0, duration: 1 }, 3.55)
+      .to(".hero__tag", { y: 0, opacity: 1, duration: 1 }, 3.4)
+      .to(heroIn, { yPercent: 0, duration: 1.3, stagger: .09 }, 3.45)
+      .to(".hl__bg", { scaleX: 1, duration: 1, ease: "expo.inOut" }, 3.9)
+      .to(".hero__lead", { y: 0, opacity: 1, duration: 1 }, 3.95)
+      .to(".hero__ctas", { y: 0, opacity: 1, duration: 1 }, 4.05)
+      .to("#heroPhone", { y: 0, rotationX: 0, opacity: 1, duration: 1.6, ease: "expo.out" }, 3.75)
+      .to(floats, { scale: 1, opacity: 1, duration: 1, stagger: .08, ease: "back.out(1.6)" }, 4.25)
+      .to(".hero__scroll", { y: 0, opacity: 1, duration: .8 }, 4.55);
 
     if (seen) tl.timeScale(1.6);
     intro.addEventListener("click", () => tl.timeScale(4), { once: true });
@@ -350,8 +372,8 @@ const CONFIG = {
         }
       });
       $$(".moment").forEach(m => {
-        gsap.fromTo($(".moment__time", m), { color: "#6E7177" }, {
-          color: "#F1F1F2", ease: "none",
+        gsap.fromTo($(".moment__time", m), { color: "#6F6862" }, {
+          color: "#F3EEE7", ease: "none",
           scrollTrigger: { trigger: m, containerAnimation: tween, start: "left 80%", end: "left 30%", scrub: true }
         });
         gsap.from($$(".notif, .postits span", m), {
@@ -393,7 +415,9 @@ const CONFIG = {
         scrollTrigger: { trigger: line, start: "top 85%", end: "top 45%", scrub: true }
       });
     });
-    gsap.to(".mark", { "--m": 1, duration: 1.2, ease: "expo.inOut", scrollTrigger: { trigger: ".mark", start: "top 55%", once: true } });
+    gsap.timeline({ scrollTrigger: { trigger: ".mark", start: "top 55%", once: true } })
+      .to(".mark", { "--m": 1, duration: 1.1, ease: "expo.inOut" })
+      .to(".mark .word", { color: "#2A2118", duration: .35, ease: "power1.out" }, .45);
 
     /* ----- La bascule : l'appel reçoit une réponse ----- */
     const sTitle = SplitText.create("#switchTitle", { type: "words", wordsClass: "sw", mask: "words" });
@@ -409,40 +433,22 @@ const CONFIG = {
       .to("#switchBrand", { y: 0, opacity: 1, duration: .5, ease: "power2.out" }, 1.35)
       .to({}, { duration: .4 });
 
-    /* ----- Concept : le hub relie les blocs ----- */
-    const hub = $("#hub"), svg = $("#hubLines"), core = $("#hubCore");
-    const blocks = $$("[data-block]");
-    function drawLines() {
-      if (getComputedStyle(svg).display === "none") return;
-      const hr = hub.getBoundingClientRect();
-      const cr = core.getBoundingClientRect();
-      const cx = cr.left - hr.left + cr.width / 2, cy = cr.top - hr.top + cr.height / 2;
-      svg.setAttribute("viewBox", `0 0 ${hr.width} ${hr.height}`);
-      svg.innerHTML = blocks.map((b, i) => {
-        const r = b.getBoundingClientRect();
-        const bx = (i % 2 ? r.left : r.right) - hr.left;
-        const by = (i < 2 ? r.bottom : r.top) - hr.top;
-        const mx = (cx + bx) / 2;
-        const d = `M${cx},${cy} C${mx},${cy} ${mx},${by} ${bx},${by}`;
-        return `<path d="${d}" pathLength="1"/><circle r="4" fill="#6C5CE7"><animateMotion dur="${2.4 + i * .3}s" repeatCount="indefinite" path="${d}"/></circle>`;
-      }).join("");
-      $$("path", svg).forEach(p => { p.style.strokeDasharray = "1"; p.style.strokeDashoffset = linesDrawn ? "0" : "1"; });
-      $$("circle", svg).forEach(c => c.style.opacity = linesDrawn ? 1 : 0);
-    }
-    let linesDrawn = false;
-    drawLines();
-    ScrollTrigger.addEventListener("refresh", drawLines);
-    gsap.from(core, { scale: 0, duration: 1.2, ease: "back.out(1.8)", scrollTrigger: { trigger: hub, start: "top 70%", once: true } });
-    gsap.from(blocks, {
-      opacity: 0, scale: .9, x: i => (i % 2 ? -60 : 60), y: i => (i < 2 ? 60 : -60), duration: 1.3, stagger: .12,
-      scrollTrigger: {
-        trigger: hub, start: "top 70%", once: true,
-        onEnter: () => {
-          linesDrawn = true;
-          if (!$$("path", svg).length) return;
-          gsap.to($$("path", svg), { strokeDashoffset: 0, duration: 1.4, stagger: .12, ease: "expo.inOut", delay: .5 });
-          gsap.to($$("circle", svg), { opacity: 1, duration: .6, delay: 1.6 });
-        }
+    /* ----- Concept : un seul trait relie les quatre blocs, le point c'est toi ----- */
+    const blocks = { agenda: ".block--agenda", transport: ".block--transport", budget: ".block--budget", courses: ".block--courses" };
+    const hubMark = markTimeline("hub");
+    hubMark.tl.pause(0);
+    gsap.set(Object.values(blocks), { opacity: 0, y: 40 });
+    gsap.set(".hub__caption", { opacity: 0, y: 16 });
+    ScrollTrigger.create({
+      trigger: "#hub", start: "top 68%", once: true,
+      onEnter: () => {
+        hubMark.tl.play(0);
+        // chaque bloc apparaît quand le trait atteint son extrémité
+        [["agenda", 0], ["transport", .3], ["budget", .72], ["courses", 1.0]].forEach(([k, t]) =>
+          gsap.to(blocks[k], { opacity: 1, y: 0, duration: 1, ease: "expo.out", delay: t + .1 }));
+        gsap.to(".hub__caption", { opacity: 1, y: 0, duration: .8, delay: 1.3 });
+        // la balise continue d'émettre, doucement
+        gsap.fromTo(hubMark.beacons, { attr: { r: 78.5 }, opacity: .7 }, { attr: { r: 260 }, opacity: 0, duration: 2.4, stagger: 1.2, repeat: -1, ease: "power2.out", delay: 2.8 });
       }
     });
 
@@ -487,7 +493,8 @@ const CONFIG = {
 
     /* ----- Footer : le mot-symbole monte ----- */
     const word = SplitText.create("#footerWord", { type: "chars", charsClass: "char", mask: "chars" });
-    gsap.from(word.chars, { yPercent: 100, duration: 1.4, stagger: .06, scrollTrigger: { trigger: "#footerWord", start: "top 92%", once: true } });
+    gsap.from(word.chars, { yPercent: 100, duration: 1.4, stagger: .06, scrollTrigger: { trigger: "#footerLogo", start: "top 92%", once: true } });
+    gsap.from(".footer__sym", { scale: .6, opacity: 0, duration: 1.2, ease: "back.out(1.8)", scrollTrigger: { trigger: "#footerLogo", start: "top 92%", once: true } });
 
     addEventListener("load", () => ScrollTrigger.refresh());
   }
@@ -498,8 +505,8 @@ const CONFIG = {
   function setupSteps(instant) {
     const steps = $$(".step"), screens = $$("#screens .screen"), dots = $$("#expDots i");
     const halo = $("#expHalo");
-    // une teinte par moment : trajet (ciel), finances (vert), recette (corail), récap (violet)
-    const halos = ["rgba(45,184,245,.18)", "rgba(0,200,117,.18)", "rgba(255,90,95,.16)", "rgba(108,92,231,.16)"];
+    // une teinte par moment : trajet (transport), dépense (budget), frigo (courses), récap (toi)
+    const halos = ["rgba(31,158,137,.16)", "rgba(123,91,214,.15)", "rgba(226,96,74,.14)", "rgba(242,163,58,.22)"];
     let current = 0;
     steps[0].classList.add("is-on");
 
